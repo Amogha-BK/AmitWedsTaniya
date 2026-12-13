@@ -190,20 +190,97 @@ function Wedding() {
 
 /* ---------------- Bride & Groom ---------------- */
 type Line = { label: string; value: string }
-function PersonCard({ role, name, img, alt, lines }: { role: string; name: string; img: string; alt: string; lines: Line[] }) {
+
+function useInView<T extends Element>(threshold = 0.25) {
+  const ref = useRef<T>(null)
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { threshold },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [threshold])
+  return [ref, inView] as const
+}
+
+function PersonCard({
+  role,
+  name,
+  img,
+  alt,
+  lines,
+  from,
+  delay = 0,
+}: {
+  role: string
+  name: string
+  img: string
+  alt: string
+  lines: Line[]
+  from: 'left' | 'right'
+  delay?: number
+}) {
+  const [ref, on] = useInView<HTMLDivElement>()
+  const d = delay / 1000
+  const step = (t: number, name = 'fade-up', dur = 0.8) =>
+    on ? { animation: `${name} ${dur}s ${d + t}s cubic-bezier(.22,.61,.36,1) both` } : { opacity: 0 }
+
   return (
-    <div className="frame relative flex h-full flex-col items-center px-6 pt-8 pb-10 text-center sm:px-10">
-      <div className="w-full max-w-[260px] border border-gold-line p-1.5">
-        <div className="aspect-[4/5] overflow-hidden border border-gold-line/60 bg-ivory">
-          <img src={img} alt={alt} className="h-full w-full object-cover object-top" loading="lazy" />
+    <div
+      ref={ref}
+      className="frame relative flex h-full flex-col items-center px-6 pt-8 pb-10 text-center sm:px-10"
+      style={on ? { animation: `card-in-${from} 1.1s ${d}s cubic-bezier(.22,.61,.36,1) both` } : { opacity: 0 }}
+    >
+      <div className="relative w-full max-w-[260px]">
+        {/* Twinkles around the portrait once it is unveiled */}
+        {on &&
+          ['-left-3 top-6 h-3 w-3', '-right-3 top-[40%] h-3.5 w-3.5', 'left-[20%] -bottom-3 h-2.5 w-2.5'].map((pos, i) => (
+            <Sparkle
+              key={pos}
+              className={`absolute z-10 text-gold ${pos}`}
+              style={{ animation: `twinkle 2.6s ${d + 1.4 + i * 0.4}s ease-in-out infinite both` }}
+            />
+          ))}
+        <div className="border border-gold-line p-1.5" style={on ? { animation: `frame-glow 1.6s ${d + 0.5}s ease-out both` } : undefined}>
+          <div className="group relative aspect-[4/5] overflow-hidden border border-gold-line/60 bg-ivory">
+            <img
+              src={img}
+              alt={alt}
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              loading="lazy"
+              style={on ? { animation: `portrait-unveil 1.4s ${d + 0.35}s cubic-bezier(.22,.61,.36,1) both` } : { opacity: 0 }}
+            />
+            {/* Soft gold light sweep after unveiling */}
+            {on && (
+              <span
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,transparent_35%,rgba(255,246,214,0.65)_50%,transparent_65%)]"
+                style={{ animation: `light-sweep 1.4s ${d + 1.4}s ease-in-out both` }}
+              />
+            )}
+          </div>
         </div>
       </div>
-      <p className="eyebrow mt-8">{role}</p>
-      <h3 className="text-foil mt-1 font-script text-5xl leading-tight whitespace-nowrap">{name}</h3>
-      <Divider className="my-5" />
+      <p className="eyebrow mt-8" style={step(0.9)}>
+        {role}
+      </p>
+      <h3 className="text-foil mt-1 font-script text-5xl leading-tight whitespace-nowrap" style={step(1.05, 'date-in', 1.1)}>
+        {name}
+      </h3>
+      <div style={step(1.35)}>
+        <Divider className="my-5" />
+      </div>
       <dl className="flex flex-col gap-5">
-        {lines.map((l) => (
-          <div key={l.label}>
+        {lines.map((l, i) => (
+          <div key={l.label} style={step(1.5 + i * 0.15)}>
             <dt className="font-label text-[0.62rem] tracking-[0.18em] text-antique uppercase">{l.label}</dt>
             <dd className="mt-1.5 font-serif text-lg leading-snug text-espresso">{l.value}</dd>
           </div>
@@ -221,8 +298,9 @@ function BrideGroom() {
           <SectionHeader eyebrow="With love and pride" title="Bride & Groom" />
         </Reveal>
         <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-10">
-          <Reveal className="h-full">
+          <div className="h-full">
             <PersonCard
+              from="left"
               role="The Groom"
               name="Amit Santhalia"
               img={groom}
@@ -232,9 +310,11 @@ function BrideGroom() {
                 { label: 'Grandson of (Dada Ji & Dadi Ji)', value: 'Late Shri Kesho Ram Santhalia & Late Smt. Rambheji Santhalia' },
               ]}
             />
-          </Reveal>
-          <Reveal className="h-full" delay={150}>
+          </div>
+          <div className="h-full">
             <PersonCard
+              from="right"
+              delay={200}
               role="The Bride"
               name="Taniya Agarwalla"
               img={bride}
@@ -245,7 +325,7 @@ function BrideGroom() {
                 { label: 'Maternal Grandparents', value: 'Late Shri Narayan Kedia & Smt. Prabhawati Kedia' },
               ]}
             />
-          </Reveal>
+          </div>
         </div>
         <Reveal>
           <p className="mt-12 text-center font-serif text-lg text-espresso/80 italic">With all the love and blessings of both families.</p>

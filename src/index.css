@@ -275,6 +275,69 @@
   }
 }
 
+/* Bride & Groom entrance */
+@keyframes card-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portrait-unveil {
+  0% {
+    opacity: 0;
+    clip-path: inset(50% 50% 50% 50%);
+    transform: scale(1.12);
+    filter: saturate(0.6) brightness(1.08);
+  }
+  60% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes frame-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 217, 140, 0);
+  }
+  40% {
+    box-shadow: 0 0 26px 4px rgba(240, 217, 140, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 217, 140, 0);
+  }
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
 .shimmer-sweep {
   background: linear-gradient(100deg, transparent 30%, rgba(255, 252, 235, 0.55) 50%, transparent 70%);
   animation: foil-shimmer 3.2s ease-in-out infinite;
