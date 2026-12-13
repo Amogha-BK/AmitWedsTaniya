@@ -6,6 +6,7 @@ type Props = {
   hint?: string
   forceReveal?: boolean
   onReveal?: () => void
+  onScratchStart?: () => void
   className?: string
   threshold?: number
 }
@@ -18,6 +19,7 @@ export default function ScratchCard({
   hint = 'Rub here with your finger or mouse',
   forceReveal = false,
   onReveal,
+  onScratchStart,
   className = '',
   threshold = 0.4,
 }: Props) {
@@ -166,6 +168,7 @@ export default function ScratchCard({
         }}
         onPointerDown={(e) => {
           if (revealedRef.current) return
+          onScratchStart?.()
           e.currentTarget.setPointerCapture(e.pointerId)
           drawing.current = true
           travel.current = 0

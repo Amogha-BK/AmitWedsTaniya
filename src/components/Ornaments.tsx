@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 
 export function Divider({ className = '' }: { className?: string }) {
   return (
@@ -151,9 +151,9 @@ export function Corners() {
   )
 }
 
-export function Sparkle({ className = '' }: { className?: string }) {
+export function Sparkle({ className = '', style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
+    <svg viewBox="0 0 20 20" className={className} style={style} aria-hidden="true">
       <path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="currentColor" />
     </svg>
   )

@@ -5,6 +5,7 @@ import MusicPlayer from './components/MusicPlayer'
 import ScratchCard from './components/ScratchCard'
 import Countdown from './components/Countdown'
 import Reveal from './components/Reveal'
+import Celebration from './components/Celebration'
 import {
   ClocheIcon,
   Corners,
@@ -85,6 +86,7 @@ function Blessing() {
 /* ---------------- Wedding ---------------- */
 function Wedding() {
   const [revealed, setRevealed] = useState(false)
+  const [touched, setTouched] = useState(false)
   return (
     <Section id="wedding" tone="champagne">
       <div className="mx-auto max-w-3xl text-center">
@@ -103,12 +105,68 @@ function Wedding() {
         </Reveal>
 
         <Reveal delay={150} className="mx-auto mt-12 max-w-md">
-          <ScratchCard title="✦ SCRATCH TO REVEAL THE DATE ✦" onReveal={() => setRevealed(true)} className="rounded-sm">
-            <div className="frame flex h-44 flex-col items-center justify-center px-6">
-              <p className="eyebrow">The Wedding Dates</p>
-              <p className="text-foil mt-2 font-script text-[2.6rem] leading-tight whitespace-nowrap sm:text-5xl">28 – 29 January 2027</p>
+          <div className="relative">
+            {/* Twinkling sparkles framing the card */}
+            {[
+              'left-[-14px] top-[-14px] h-4 w-4',
+              'right-[-10px] top-[-18px] h-3 w-3',
+              'right-[-16px] bottom-[18%] h-4 w-4',
+              'left-[-18px] bottom-[-10px] h-3 w-3',
+              'left-[46%] top-[-22px] h-2.5 w-2.5',
+              'left-[30%] bottom-[-20px] h-2.5 w-2.5',
+            ].map((pos, i) => (
+              <Sparkle
+                key={pos}
+                className={`absolute z-10 text-gold transition-opacity duration-700 ${pos} ${revealed ? 'opacity-0' : ''}`}
+                style={{ animation: `twinkle ${2.2 + (i % 3) * 0.5}s ${i * 0.35}s ease-in-out infinite` }}
+              />
+            ))}
+
+            {/* Reveal glow burst + ring */}
+            {revealed && (
+              <>
+                <span className="pointer-events-none absolute inset-0 z-0 rounded-sm bg-[radial-gradient(circle,rgba(240,217,140,0.75),transparent_70%)] [animation:glow-burst_1.6s_ease-out_forwards]" />
+                <span className="pointer-events-none absolute inset-0 z-0 rounded-sm border border-gold-line [animation:ring-out_1.4s_ease-out_forwards]" />
+                <span className="pointer-events-none absolute inset-0 z-0 rounded-sm border border-gold-line [animation:ring-out_1.4s_0.25s_ease-out_forwards] opacity-0" />
+              </>
+            )}
+
+            <div className={`relative z-[1] rounded-sm ${revealed ? 'shadow-[0_24px_60px_-28px_rgba(184,146,58,0.6)]' : '[animation:card-glow_3.2s_ease-in-out_infinite]'}`}>
+              <ScratchCard
+                title="✦ SCRATCH TO REVEAL THE DATE ✦"
+                onReveal={() => setRevealed(true)}
+                onScratchStart={() => setTouched(true)}
+                className="rounded-sm"
+              >
+                <div className="frame flex h-44 flex-col items-center justify-center px-6">
+                  <p className={`eyebrow ${revealed ? '[animation:fade-up_0.8s_0.2s_both]' : ''}`}>The Wedding Dates</p>
+                  <p
+                    className={`text-foil mt-2 font-script text-[2.6rem] leading-tight whitespace-nowrap sm:text-5xl ${
+                      revealed ? '[animation:date-in_1.2s_0.35s_cubic-bezier(.22,.61,.36,1)_both]' : ''
+                    }`}
+                  >
+                    28 – 29 January 2027
+                  </p>
+                  <span className={`mt-3 h-px bg-gold-line ${revealed ? '[animation:line-draw_1s_0.9s_ease-out_both]' : 'w-0'}`} />
+                </div>
+              </ScratchCard>
+
+              {/* Swipe hint: a glowing fingertip tracing across the foil */}
+              {!touched && !revealed && (
+                <span className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-sm" aria-hidden="true">
+                  <span className="absolute top-[58%] left-0 h-9 w-9 rounded-full bg-[radial-gradient(circle,rgba(255,252,238,0.95)_0%,rgba(255,248,220,0.5)_45%,transparent_70%)] [animation:hint-swipe_3.6s_1.2s_ease-in-out_infinite]" />
+                </span>
+              )}
             </div>
-          </ScratchCard>
+            <Celebration active={revealed} />
+          </div>
+          <p
+            className={`mt-5 font-label text-[0.6rem] tracking-[0.3em] text-antique uppercase transition-all duration-700 ${
+              revealed ? '[animation:fade-up_0.8s_1.1s_both]' : 'opacity-0'
+            }`}
+          >
+            ✦ Save the Date ✦
+          </p>
         </Reveal>
 
         <div
