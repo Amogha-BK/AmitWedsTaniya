@@ -1,4 +1,5 @@
-import { useId, type CSSProperties } from 'react'
+import { type CSSProperties } from 'react'
+import logoWreath from '../assets/logo-wreath.png'
 
 export function Divider({ className = '' }: { className?: string }) {
   return (
@@ -24,101 +25,19 @@ export function SectionHeader({ eyebrow, title, eyebrowFirst = true }: { eyebrow
   )
 }
 
-/** Olive-branch & peach-blossom wreath monogram */
+/** A & T floral wreath monogram (the couple's logo) */
 export function Wreath({ size = 220, className = '' }: { size?: number; className?: string }) {
-  const id = useId().replace(/:/g, '')
-  const cx = 120
-  const cy = 120
-  const r = 88
-  const leaves: { x: number; y: number; rot: number; dark: boolean; s: number }[] = []
-  const addBranch = (from: number, to: number) => {
-    const step = from < to ? 8 : -8
-    let i = 0
-    for (let a = from; step > 0 ? a <= to : a >= to; a += step, i++) {
-      const rad = (a * Math.PI) / 180
-      const side = i % 2 === 0 ? 1 : -1
-      const off = side * 6
-      const progress = Math.abs(a - from) / Math.abs(to - from)
-      leaves.push({
-        x: cx + (r + off) * Math.cos(rad),
-        y: cy + (r + off) * Math.sin(rad),
-        rot: a + 90 + side * (step > 0 ? 35 : -35),
-        dark: i % 3 === 0,
-        s: 1 - progress * 0.35,
-      })
-    }
-  }
-  addBranch(104, 258)
-  addBranch(76, -78)
-  const blossoms = [
-    { a: 96, s: 1.15 },
-    { a: 84, s: 0.8 },
-    { a: 205, s: 0.9 },
-    { a: 335, s: 0.9 },
-    { a: 150, s: 0.6 },
-    { a: 30, s: 0.6 },
-  ]
   return (
-    <svg viewBox="0 0 240 240" width={size} height={size} className={className} role="img" aria-label="A and T monogram, 29th January 2027">
-      <defs>
-        <linearGradient id={`foil-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#B8923A" />
-          <stop offset="0.45" stopColor="#D9B865" />
-          <stop offset="0.7" stopColor="#A67C2E" />
-          <stop offset="1" stopColor="#C89F42" />
-        </linearGradient>
-        <radialGradient id={`wash-${id}`}>
-          <stop offset="0" stopColor="#FBEFE2" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#FBEFE2" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx={cx} cy={cy} r="80" fill={`url(#wash-${id})`} />
-      <circle cx={cx} cy={cy} r="70" fill="none" stroke="#D8BA73" strokeWidth="0.6" />
-      <circle cx={cx} cy={cy} r="74" fill="none" stroke="#D8BA73" strokeWidth="0.8" strokeDasharray="0.5 4" strokeLinecap="round" />
-      {/* stems */}
-      <path d={arc(cx, cy, r, 104, 258)} fill="none" stroke="#8A9A72" strokeWidth="0.9" opacity="0.7" />
-      <path d={arc(cx, cy, r, -78, 76)} fill="none" stroke="#8A9A72" strokeWidth="0.9" opacity="0.7" />
-      {leaves.map((l, i) => (
-        <ellipse
-          key={i}
-          cx={l.x}
-          cy={l.y}
-          rx={9 * l.s}
-          ry={3.4 * l.s}
-          transform={`rotate(${l.rot} ${l.x} ${l.y})`}
-          fill={l.dark ? '#7F9470' : '#A9B994'}
-          opacity={l.dark ? 0.75 : 0.65}
-        />
-      ))}
-      {blossoms.map((b, i) => {
-        const rad = (b.a * Math.PI) / 180
-        const x = cx + r * Math.cos(rad)
-        const y = cy + r * Math.sin(rad)
-        return (
-          <g key={i} transform={`translate(${x} ${y}) scale(${b.s})`}>
-            {[0, 72, 144, 216, 288].map((p) => (
-              <ellipse key={p} cx="0" cy="-5" rx="3.6" ry="5" fill="#F3C4A6" opacity="0.85" transform={`rotate(${p + i * 11})`} />
-            ))}
-            <circle r="2.2" fill="#D4A04A" />
-          </g>
-        )
-      })}
-      <text x={cx} y="124" textAnchor="middle" fontFamily="Great Vibes, cursive" fontSize="44" fill={`url(#foil-${id})`}>
-        A &amp; T
-      </text>
-      <text x={cx} y="150" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontStyle="italic" fontSize="11" fill="#8A6A35" letterSpacing="0.5">
-        29th January 2027
-      </text>
-    </svg>
+    <img
+      src={logoWreath}
+      width={size}
+      height={size}
+      alt="A & T floral wreath monogram, 29th January 2027"
+      className={`select-none ${className}`}
+      style={{ width: size, height: size }}
+      draggable={false}
+    />
   )
-}
-
-function arc(cx: number, cy: number, r: number, a0: number, a1: number) {
-  const p = (a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)]
-  const [x0, y0] = p(a0)
-  const [x1, y1] = p(a1)
-  const large = Math.abs(a1 - a0) > 180 ? 1 : 0
-  return `M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`
 }
 
 /** Fine gold botanical sprig used in card corners */

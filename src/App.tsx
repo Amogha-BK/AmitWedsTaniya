@@ -508,7 +508,10 @@ function Message() {
 function Footer() {
   return (
     <footer className="border-t border-gold-line/40 bg-champagne px-5 pt-16 pb-28 text-center">
-      <p className="font-script text-4xl text-antique">With love, The Santhalia Family</p>
+      <div className="flex justify-center">
+        <Wreath size={150} />
+      </div>
+      <p className="mt-4 font-script text-4xl text-antique">With love, The Santhalia Family</p>
       <p className="mt-3 font-serif text-lg text-espresso/75 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
       <Divider className="my-7" />
       <p className="text-foil font-script text-5xl sm:text-6xl">#AmitWedsTaniya</p>
