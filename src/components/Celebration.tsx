@@ -20,7 +20,7 @@ const FOIL = ['#E6C97A', '#C89F42', '#F0D98C', '#B8923A', '#FFF3CF']
 const PETAL = ['#F3C4A6', '#F7D6C4', '#EFA986', '#F5B942', '#E98A6B']
 
 /** One-shot gold confetti, flower petals and sparkles bursting from the center. */
-export default function Celebration({ active }: { active: boolean }) {
+export default function Celebration({ active, subtle = false }: { active: boolean; subtle?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Celebration({ active }: { active: boolean }) {
         const s = power * (0.45 + Math.random() * 0.75)
         parts.push({
           kind,
-          x: cx + (Math.random() - 0.5) * 160,
+          x: cx + (Math.random() - 0.5) * (subtle ? 120 : 160),
           y: cy + (Math.random() - 0.5) * 40,
           vx: Math.cos(a) * s,
           vy: Math.sin(a) * s,
@@ -55,13 +55,18 @@ export default function Celebration({ active }: { active: boolean }) {
           size: kind === 'star' ? 5 + Math.random() * 6 : kind === 'petal' ? 6 + Math.random() * 5 : 4 + Math.random() * 5,
           color: kind === 'petal' ? PETAL[(Math.random() * PETAL.length) | 0] : FOIL[(Math.random() * FOIL.length) | 0],
           life: 0,
-          max: 150 + Math.random() * 90,
+          max: (subtle ? 95 : 150) + Math.random() * (subtle ? 50 : 90),
           wobble: Math.random() * Math.PI * 2,
         })
       }
     }
-    spawn(110, Math.PI * 1.5, 13)
-    const t2 = window.setTimeout(() => spawn(60, Math.PI * 0.9, 11), 260)
+    let t2 = 0
+    if (subtle) {
+      spawn(34, Math.PI * 1.2, 8)
+    } else {
+      spawn(110, Math.PI * 1.5, 13)
+      t2 = window.setTimeout(() => spawn(60, Math.PI * 0.9, 11), 260)
+    }
 
     let raf = 0
     const star = (s: number) => {
@@ -122,7 +127,7 @@ export default function Celebration({ active }: { active: boolean }) {
       cancelAnimationFrame(raf)
       clearTimeout(t2)
     }
-  }, [active])
+  }, [active, subtle])
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 z-20 h-[38rem] w-[min(100vw,1100px)] -translate-x-1/2 -translate-y-1/2" />
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 ${subtle ? 'h-[24rem] w-[min(100vw,640px)]' : 'h-[38rem] w-[min(100vw,1100px)]'}`} />
 }

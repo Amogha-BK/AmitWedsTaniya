@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Envelope, { type CoverState } from './components/Envelope'
 import Nav from './components/Nav'
 import MusicPlayer from './components/MusicPlayer'
@@ -277,15 +277,75 @@ const DAYS: { date: string; day: string; events: EventItem[] }[] = [
   },
 ]
 
-function EventCard({ e }: { e: EventItem }) {
+function EventCard({ e, revealed }: { e: EventItem; revealed: boolean }) {
   const [main, sub] = e.title.split(' – ')
+  // Staggered entrance once the foil is removed
+  const anim = (delay: number, name = 'fade-up') => (revealed ? { animation: `${name} 0.8s ${delay}s cubic-bezier(.22,.61,.36,1) both` } : undefined)
   return (
     <div className="flex min-h-[188px] flex-col items-center justify-center border border-gold-line/80 bg-white px-5 py-6 text-center">
-      {e.time && <p className="font-label text-[0.66rem] tracking-[0.22em] text-antique">{e.time}</p>}
-      <h4 className="mt-1 font-script text-[2.1rem] leading-tight text-espresso">{main}</h4>
-      {sub && <p className="font-serif text-base tracking-wide text-antique italic">{sub}</p>}
-      {e.theme && <p className="mt-1 font-serif text-base text-lavender italic">{e.theme}</p>}
-      <p className="mt-2.5 max-w-xs font-serif text-[1.05rem] leading-snug text-espresso/75">{e.desc}</p>
+      {e.time && (
+        <p className="font-label text-[0.66rem] tracking-[0.22em] text-antique" style={anim(0.1)}>
+          {e.time}
+        </p>
+      )}
+      <h4 className="mt-1 font-script text-[2.1rem] leading-tight text-espresso" style={revealed ? { animation: 'date-in 1s 0.2s cubic-bezier(.22,.61,.36,1) both' } : undefined}>
+        {main}
+      </h4>
+      {sub && (
+        <p className="font-serif text-base tracking-wide text-antique italic" style={anim(0.4)}>
+          {sub}
+        </p>
+      )}
+      {e.theme && (
+        <p className="mt-1 font-serif text-base text-lavender italic" style={anim(0.5)}>
+          {e.theme}
+        </p>
+      )}
+      <span className="mt-2.5 h-px bg-gold-line/80" style={revealed ? { animation: 'line-draw-sm 0.9s 0.55s ease-out both' } : { width: 0 }} />
+      <p className="mt-2.5 max-w-xs font-serif text-[1.05rem] leading-snug text-espresso/75" style={anim(0.65)}>
+        {e.desc}
+      </p>
+    </div>
+  )
+}
+
+function EventScratch({ e, revealAll, order }: { e: EventItem; revealAll: boolean; order: number }) {
+  const [revealed, setRevealed] = useState(false)
+  const [celebrate, setCelebrate] = useState(false)
+  const [force, setForce] = useState(false)
+  const allRef = useRef(revealAll)
+  allRef.current = revealAll
+
+  // "Reveal All" cascades gently, card by card
+  useEffect(() => {
+    if (!revealAll) return
+    const t = window.setTimeout(() => setForce(true), order * 180)
+    return () => clearTimeout(t)
+  }, [revealAll, order])
+
+  return (
+    <div className={`relative transition-transform duration-500 ${revealed ? '' : 'hover:-translate-y-0.5'}`}>
+      {!revealed && (
+        <Sparkle
+          className="pointer-events-none absolute top-3 right-3 z-[3] h-3 w-3 text-[#FFF6DA]"
+          style={{ animation: `twinkle ${2.4 + (order % 3) * 0.4}s ${order * 0.3}s ease-in-out infinite` }}
+        />
+      )}
+      {revealed && (
+        <span className="pointer-events-none absolute inset-0 z-0 border border-gold-line [animation:ring-out-sm_1.2s_ease-out_forwards]" />
+      )}
+      <div className="relative z-[1]">
+        <ScratchCard
+          forceReveal={force}
+          onReveal={() => {
+            setRevealed(true)
+            if (!allRef.current) setCelebrate(true)
+          }}
+        >
+          <EventCard e={e} revealed={revealed} />
+        </ScratchCard>
+      </div>
+      <Celebration active={celebrate} subtle />
     </div>
   )
 }
@@ -321,10 +381,8 @@ function Celebrations() {
                   <Divider className="mt-3 mb-7" />
                 </div>
                 <div className="flex flex-col gap-5">
-                  {d.events.map((e) => (
-                    <ScratchCard key={e.title} forceReveal={all}>
-                      <EventCard e={e} />
-                    </ScratchCard>
+                  {d.events.map((e, ei) => (
+                    <EventScratch key={e.title} e={e} revealAll={all} order={di === 0 ? ei : ei + 2} />
                   ))}
                 </div>
               </div>
