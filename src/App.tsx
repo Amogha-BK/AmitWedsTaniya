@@ -111,10 +111,19 @@ function Wedding() {
           </ScratchCard>
         </Reveal>
 
-        <div className={`mx-auto mt-12 max-w-xl transition-all duration-1000 ${revealed ? 'opacity-100' : 'opacity-70'}`}>
-          <p className="eyebrow mb-5">Counting down to the celebration</p>
-          <Countdown />
-          <p className="mt-8 font-serif text-lg text-espresso/80 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
+        <div
+          className={`grid transition-[grid-template-rows] duration-[1100ms] ease-[cubic-bezier(.22,.61,.36,1)] ${revealed ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+          aria-hidden={!revealed}
+        >
+          <div className="overflow-hidden">
+            <div
+              className={`mx-auto max-w-xl pt-12 transition-all delay-300 duration-1000 ${revealed ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+            >
+              <p className="eyebrow mb-5">Counting down to the celebration</p>
+              {revealed && <Countdown />}
+              <p className="mt-8 pb-2 font-serif text-lg text-espresso/80 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
+            </div>
+          </div>
         </div>
       </div>
     </Section>
