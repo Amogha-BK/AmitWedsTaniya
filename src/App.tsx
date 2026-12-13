@@ -226,7 +226,7 @@ function BrideGroom() {
               role="The Groom"
               name="Amit Santhalia"
               img={groom}
-              alt="Watercolor portrait of the groom in an ivory and gold sherwani"
+              alt="Cartoon portrait of the groom in an ivory and gold sherwani"
               lines={[
                 { label: 'Son of', value: 'Shri Nirmal Kumar Santhalia & Smt. Uma Santhalia' },
                 { label: 'Grandson of (Dada Ji & Dadi Ji)', value: 'Late Shri Kesho Ram Santhalia & Late Smt. Rambheji Santhalia' },
@@ -238,7 +238,7 @@ function BrideGroom() {
               role="The Bride"
               name="Taniya Agarwalla"
               img={bride}
-              alt="Watercolor portrait of the bride in a blush and gold lehenga"
+              alt="Cartoon portrait of the bride in a blush and gold lehenga"
               lines={[
                 { label: 'Daughter of', value: 'Smt. Anita Agarwalla & Late Shri Sushil Kumar Agarwalla' },
                 { label: 'Paternal Grandparents', value: 'Late Shri Basudev Lal Agarwalla & Late Smt. Savitri Devi Agarwalla' },
