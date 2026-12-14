@@ -16,17 +16,17 @@ import {
   SectionHeader,
   Sparkle,
   TrainIcon,
-  Wreath,
+  Monogram,
 } from './components/Ornaments'
 import ganesha from './assets/ganesha.jpg'
 import groom from './assets/groom.jpg'
 import bride from './assets/bride.jpg'
 
-const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=Citi%20Residency%2C%20Banskopa'
+const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=The%20Citi%20Residenci%20Hotel%2C%20Banskopa'
 
-function Section({ id, tone, children }: { id: string; tone: 'ivory' | 'champagne'; children: ReactNode }) {
+function Section({ id, tone, compact = false, children }: { id: string; tone: 'ivory' | 'champagne'; compact?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className={`relative scroll-mt-16 px-5 py-20 sm:py-28 ${tone === 'ivory' ? 'bg-ivory' : 'bg-champagne'}`}>
+    <section id={id} className={`relative scroll-mt-16 px-5 ${compact ? 'py-10 sm:py-14' : 'py-20 sm:py-28'} ${tone === 'ivory' ? 'bg-ivory' : 'bg-champagne'}`}>
       {children}
     </section>
   )
@@ -60,7 +60,7 @@ function Blessing() {
                 />
               </div>
             </div>
-            <p className="eyebrow mt-7 tracking-[0.26em]">Shri Ganeshaya Namah</p>
+            <p lang="hi" className="mt-7 font-deva text-xl text-antique sm:text-2xl">श्री गणेशाय नमः</p>
           </div>
         </Reveal>
         <Reveal delay={200}>
@@ -95,11 +95,11 @@ function Wedding() {
         </Reveal>
         <Reveal delay={100}>
           <p className="mt-8 font-serif text-lg text-espresso/80 italic sm:text-xl">requests the honour of your presence at the wedding celebration of</p>
-          <h3 className="text-foil mt-4 font-script text-[clamp(1.4rem,6.2vw,4.2rem)] leading-tight whitespace-nowrap">
+          <h3 className="text-foil mt-4 font-script text-[clamp(1.4rem,6.2vw,4.2rem)] leading-tight first-letter:font-serif">
             Amit Santhalia &amp; Taniya Agarwalla
           </h3>
           <div className="mt-4 flex justify-center">
-            <Wreath size={200} />
+            <Monogram size={232} />
           </div>
           <p className="mx-auto mt-2 max-w-sm font-serif text-lg text-espresso/80 italic">Two hearts, two families, one beautiful journey of forever.</p>
         </Reveal>
@@ -272,7 +272,7 @@ function PersonCard({
       <p className="eyebrow mt-8" style={step(0.9)}>
         {role}
       </p>
-      <h3 className="text-foil mt-1 font-script text-5xl leading-tight whitespace-nowrap" style={step(1.05, 'date-in', 1.1)}>
+      <h3 className="text-foil mt-1 font-script text-5xl leading-tight first-letter:font-serif" style={step(1.05, 'date-in', 1.1)}>
         {name}
       </h3>
       <div style={step(1.35)}>
@@ -322,7 +322,6 @@ function BrideGroom() {
               lines={[
                 { label: 'Daughter of', value: 'Smt. Anita Agarwalla & Late Shri Sushil Kumar Agarwalla' },
                 { label: 'Paternal Grandparents', value: 'Late Shri Basudev Lal Agarwalla & Late Smt. Savitri Devi Agarwalla' },
-                { label: 'Maternal Grandparents', value: 'Late Shri Narayan Kedia & Smt. Prabhawati Kedia' },
               ]}
             />
           </div>
@@ -351,81 +350,38 @@ const DAYS: { date: string; day: string; events: EventItem[] }[] = [
     day: 'Friday',
     events: [
       { time: '10:00 AM', title: 'Haldi & Poolside Carnival – Splash of Sunshine', theme: '(Theme: Lavender)', desc: 'Yellow, sunshine, laughter and joyful moments.' },
-      { time: '5:30 PM', title: 'Korath', desc: 'A cherished ritual in the afternoon, shared with family and loved ones.' },
+      { time: '5:30 PM', title: 'Korath', desc: 'A cherished ritual in the evening, shared with family and loved ones.' },
       { time: '7:00 PM', title: 'Baraat & Jaimala', desc: 'Dance, dhol, lights and the grand arrival of the groom.' },
     ],
   },
 ]
 
-function EventCard({ e, revealed }: { e: EventItem; revealed: boolean }) {
+function EventCard({ e }: { e: EventItem }) {
   const [main, sub] = e.title.split(' – ')
-  // Staggered entrance once the foil is removed
-  const anim = (delay: number, name = 'fade-up') => (revealed ? { animation: `${name} 0.8s ${delay}s cubic-bezier(.22,.61,.36,1) both` } : undefined)
   return (
     <div className="flex min-h-[188px] flex-col items-center justify-center border border-gold-line/80 bg-white px-5 py-6 text-center">
       {e.time && (
-        <p className="font-label text-[0.66rem] tracking-[0.22em] text-antique" style={anim(0.1)}>
+        <p className="font-label text-[0.66rem] tracking-[0.22em] text-antique">
           {e.time}
         </p>
       )}
-      <h4 className="mt-1 font-script text-[2.1rem] leading-tight text-espresso" style={revealed ? { animation: 'date-in 1s 0.2s cubic-bezier(.22,.61,.36,1) both' } : undefined}>
+      <h4 className="mt-1 font-script text-[2.1rem] leading-tight text-espresso">
         {main}
       </h4>
       {sub && (
-        <p className="font-serif text-base tracking-wide text-antique italic" style={anim(0.4)}>
+        <p className="font-serif text-base tracking-wide text-antique italic">
           {sub}
         </p>
       )}
       {e.theme && (
-        <p className="mt-1 font-serif text-base text-lavender italic" style={anim(0.5)}>
+        <p className="mt-1 font-serif text-base text-lavender italic">
           {e.theme}
         </p>
       )}
-      <span className="mt-2.5 h-px bg-gold-line/80" style={revealed ? { animation: 'line-draw-sm 0.9s 0.55s ease-out both' } : { width: 0 }} />
-      <p className="mt-2.5 max-w-xs font-serif text-[1.05rem] leading-snug text-espresso/75" style={anim(0.65)}>
+      <span className="mt-2.5 h-px w-10 bg-gold-line/80" aria-hidden="true" />
+      <p className="mt-2.5 max-w-xs font-serif text-[1.05rem] leading-snug text-espresso/75">
         {e.desc}
       </p>
-    </div>
-  )
-}
-
-function EventScratch({ e, revealAll, order }: { e: EventItem; revealAll: boolean; order: number }) {
-  const [revealed, setRevealed] = useState(false)
-  const [celebrate, setCelebrate] = useState(false)
-  const [force, setForce] = useState(false)
-  const allRef = useRef(revealAll)
-  allRef.current = revealAll
-
-  // "Reveal All" cascades gently, card by card
-  useEffect(() => {
-    if (!revealAll) return
-    const t = window.setTimeout(() => setForce(true), order * 180)
-    return () => clearTimeout(t)
-  }, [revealAll, order])
-
-  return (
-    <div className={`relative transition-transform duration-500 ${revealed ? '' : 'hover:-translate-y-0.5'}`}>
-      {!revealed && (
-        <Sparkle
-          className="pointer-events-none absolute top-3 right-3 z-[3] h-3 w-3 text-[#FFF6DA]"
-          style={{ animation: `twinkle ${2.4 + (order % 3) * 0.4}s ${order * 0.3}s ease-in-out infinite` }}
-        />
-      )}
-      {revealed && (
-        <span className="pointer-events-none absolute inset-0 z-0 border border-gold-line [animation:ring-out-sm_1.2s_ease-out_forwards]" />
-      )}
-      <div className="relative z-[1]">
-        <ScratchCard
-          forceReveal={force}
-          onReveal={() => {
-            setRevealed(true)
-            if (!allRef.current) setCelebrate(true)
-          }}
-        >
-          <EventCard e={e} revealed={revealed} />
-        </ScratchCard>
-      </div>
-      <Celebration active={celebrate} subtle />
     </div>
   )
 }
@@ -439,18 +395,7 @@ function Celebrations() {
           <SectionHeader eyebrow="Mark the calendar" title="The Celebrations" />
           <p className="mt-6 text-center font-serif text-lg text-espresso/80 italic">Every moment is made for joy, family, music and togetherness.</p>
         </Reveal>
-        <div className="mt-8 flex justify-center md:justify-end">
-          <button
-            type="button"
-            onClick={() => setAll(true)}
-            disabled={all}
-            className="group inline-flex items-center gap-2 font-label text-[0.62rem] tracking-[0.2em] text-antique uppercase transition-opacity disabled:opacity-40"
-          >
-            <Sparkle className="h-2.5 w-2.5" />
-            <span className="border-b border-gold-line/70 pb-0.5 group-hover:border-gold">{all ? 'All Events Revealed' : 'Reveal All Events'}</span>
-          </button>
-        </div>
-        <div className="mt-6 grid items-start gap-8 md:grid-cols-2">
+        <div className="mt-10 grid items-start gap-8 md:grid-cols-2">
           {DAYS.map((d, di) => (
             <Reveal key={d.date} delay={di * 150}>
               <div className="frame relative px-5 pt-10 pb-6 sm:px-8">
@@ -461,8 +406,8 @@ function Celebrations() {
                   <Divider className="mt-3 mb-7" />
                 </div>
                 <div className="flex flex-col gap-5">
-                  {d.events.map((e, ei) => (
-                    <EventScratch key={e.title} e={e} revealAll={all} order={di === 0 ? ei : ei + 2} />
+                  {d.events.map((e) => (
+                    <EventCard key={e.title} e={e} />
                   ))}
                 </div>
               </div>
@@ -477,28 +422,24 @@ function Celebrations() {
 /* ---------------- Meals ---------------- */
 function Meals() {
   const meals = [
-    { title: 'Lunch', time: '1:00 PM · 28 & 29 January', desc: 'A relaxed lunch with family and friends.', Icon: PlateIcon },
-    { title: 'Dinner', time: '7:30 PM · 28 & 29 January', desc: 'An evening dinner to celebrate together.', Icon: ClocheIcon },
+    { title: 'Lunch', time: '1:00 PM · 28 & 29 January', Icon: PlateIcon },
+    { title: 'Dinner', time: '7:30 PM · 28 & 29 January', Icon: ClocheIcon },
   ]
   return (
-    <Section id="meals-and-stay" tone="ivory">
-      <div className="mx-auto max-w-4xl">
+    <Section id="meals-and-stay" tone="ivory" compact>
+      <div className="mx-auto max-w-xl">
         <Reveal>
-          <SectionHeader eyebrow="Hospitality" title="Meals & Stay" />
-          <p className="mx-auto mt-6 max-w-xl text-center font-serif text-lg leading-relaxed text-espresso/80 italic">
-            This is a separate hospitality guide — not part of the Functions timeline above. Lunch and dinner are served on 28 &amp; 29 January.
-          </p>
+          <h2 className="text-center font-script text-4xl text-antique">Meals &amp; Stay</h2>
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
-          {meals.map(({ title, time, desc, Icon }, i) => (
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5">
+          {meals.map(({ title, time, Icon }, i) => (
             <Reveal key={title} delay={i * 120}>
-              <div className="frame flex flex-col items-center px-8 py-11 text-center">
-                <span className="flex h-20 w-20 items-center justify-center rounded-full border border-gold-line/70 text-gold">
-                  <Icon className="h-10 w-10" />
+              <div className="frame flex flex-col items-center px-2 py-4 text-center">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-line/70 text-gold">
+                  <Icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-5 font-script text-5xl text-antique">{title}</h3>
-                <p className="mt-2 font-label text-[0.7rem] tracking-[0.18em] text-espresso">{time}</p>
-                <p className="mt-3 font-serif text-lg text-espresso/75 italic">{desc}</p>
+                <h3 className="mt-2 font-script text-3xl text-antique">{title}</h3>
+                <p className="mt-1 font-label text-[0.65rem] tracking-wide text-espresso">{time}</p>
               </div>
             </Reveal>
           ))}
@@ -511,8 +452,8 @@ function Meals() {
 /* ---------------- Venue ---------------- */
 function Venue() {
   const rows = [
-    { label: 'Location', value: 'Citi Residency, Banskopa', Icon: PinIcon },
-    { label: 'Nearest Airport', value: 'Kazi Nazrul Islam Airport', Icon: PlaneIcon },
+    { label: 'Location', value: 'Citi Residenci, Banskopa', Icon: PinIcon },
+    { label: 'Nearest Airport', value: 'Durgapur', Icon: PlaneIcon },
     { label: 'Nearest Railway Station', value: 'Durgapur', Icon: TrainIcon },
   ]
   return (
@@ -589,7 +530,7 @@ function Footer() {
   return (
     <footer className="border-t border-gold-line/40 bg-champagne px-5 pt-16 pb-28 text-center">
       <div className="flex justify-center">
-        <Wreath size={150} />
+        <Monogram size={150} />
       </div>
       <p className="mt-4 font-script text-4xl text-antique">With love, The Santhalia Family</p>
       <p className="mt-3 font-serif text-lg text-espresso/75 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
@@ -599,7 +540,7 @@ function Footer() {
   )
 }
 
-export default function App() {
+function Invitation() {
   const [cover, setCover] = useState<CoverState>('closed')
 
   useEffect(() => {
@@ -630,7 +571,34 @@ export default function App() {
         <Message />
       </main>
       <Footer />
-      <MusicPlayer visible={cover !== 'closed'} />
+      {cover === 'open' && <MusicPlayer />}
     </>
+  )
+}
+
+export default function App() {
+  if (!new URLSearchParams(window.location.search).has('logo-options')) return <Invitation />
+
+  return (
+    <main className="min-h-screen bg-ivory px-5 py-14 text-center">
+      <h1 className="font-serif text-4xl text-espresso">Amit &amp; Taniya</h1>
+      <p className="eyebrow mt-3">Wedding logo options</p>
+      <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {([
+          ['peacock', 'Peacock & Lotus Crest'],
+          ['calligraphy', 'Calligraphic Monogram'],
+          ['crest', 'Jasmine & Lotus Crest'],
+          ['oval', 'Gold Oval'],
+          ['arch', 'Ivory Arch'],
+          ['seal', 'Burgundy Seal'],
+        ] as const).map(([variant, label]) => (
+          <figure key={variant} className="frame flex flex-col items-center gap-5 px-5 py-8">
+            <Monogram variant={variant} size={150} />
+            <figcaption className="font-serif text-xl text-espresso">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <a className="btn-gold mt-8 px-6 py-3" href={window.location.pathname}>Back to invitation</a>
+    </main>
   )
 }

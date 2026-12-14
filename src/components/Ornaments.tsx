@@ -1,5 +1,7 @@
 import { type CSSProperties } from 'react'
-import logoWreath from '../assets/logo-wreath.png'
+import calligraphicMonogram from '../assets/calligraphic-monogram.png'
+import peacockLotusCrest from '../assets/peacock-lotus-crest.png'
+import weddingMonogram from '../assets/wedding-monogram.png'
 
 export function Divider({ className = '' }: { className?: string }) {
   return (
@@ -25,18 +27,54 @@ export function SectionHeader({ eyebrow, title, eyebrowFirst = true }: { eyebrow
   )
 }
 
-/** A & T floral wreath monogram (the couple's logo) */
-export function Wreath({ size = 220, className = '' }: { size?: number; className?: string }) {
+const monogramStyles = {
+  oval: 'rounded-[50%] border-double border-[3px] border-gold-line bg-ivory text-antique',
+  arch: 'rounded-t-full rounded-b-sm border border-gold-line bg-[#f0e4cb] text-[#554424]',
+  seal: 'rounded-full border-[5px] border-double border-[#c7a66a] bg-[#592e3b] text-[#f4dba8]',
+}
+
+const monogramImages = {
+  peacock: peacockLotusCrest,
+  calligraphy: calligraphicMonogram,
+  crest: weddingMonogram,
+}
+
+export function Monogram({
+  size = 200,
+  variant = 'peacock',
+  decorative = false,
+}: {
+  size?: number
+  variant?: keyof typeof monogramImages | keyof typeof monogramStyles
+  decorative?: boolean
+}) {
+  if (variant === 'peacock' || variant === 'calligraphy' || variant === 'crest') {
+    return (
+      <img
+        src={monogramImages[variant]}
+        alt={decorative ? '' : 'Amit and Taniya’s wedding monogram'}
+        width={size}
+        height={size}
+        className="shrink-0 select-none object-contain"
+        draggable={false}
+      />
+    )
+  }
+
   return (
-    <img
-      src={logoWreath}
-      width={size}
-      height={size}
-      alt="A & T floral wreath monogram, 29th January 2027"
-      className={`select-none ${className}`}
-      style={{ width: size, height: size }}
-      draggable={false}
-    />
+    <div className="grid shrink-0 place-items-center" style={{ width: size, height: size, fontSize: size / 4 }}>
+      <div
+        role="img"
+        aria-label="Amit and Taniya monogram"
+        className={`relative flex h-[90%] w-[88%] select-none flex-col items-center justify-center gap-[0.15em] ${monogramStyles[variant]}`}
+      >
+        <Sparkle className="h-[0.24em] w-[0.24em] opacity-75" />
+        <span aria-hidden="true" className="flex items-baseline gap-[0.06em] font-serif leading-none">
+          A<span className="text-[0.4em] italic">&amp;</span>T
+        </span>
+        <span aria-hidden="true" className="h-px w-[1em] bg-current opacity-45" />
+      </div>
+    </div>
   )
 }
 

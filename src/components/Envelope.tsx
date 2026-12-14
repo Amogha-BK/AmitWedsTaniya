@@ -1,4 +1,4 @@
-import { Corners, SealIcon, Wreath } from './Ornaments'
+import { Corners, Monogram, SealIcon } from './Ornaments'
 
 export type CoverState = 'closed' | 'opening' | 'open'
 
@@ -14,7 +14,7 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
       <div className="flex min-h-full flex-col items-center justify-center px-5 py-10">
         <div className={`mb-8 text-center transition-all duration-700 ${opening ? '-translate-y-4 opacity-0' : ''}`}>
           <p className="eyebrow">Wedding Invitation</p>
-          <h1 className="text-foil my-2 font-script text-5xl leading-tight whitespace-nowrap sm:text-6xl">Amit &amp; Taniya</h1>
+          <h1 className="text-foil my-2 font-script text-5xl leading-tight whitespace-nowrap first-letter:font-serif sm:text-6xl">Amit &amp; Taniya</h1>
           <p className="eyebrow !text-[0.6rem] opacity-80">With the blessings of our families</p>
         </div>
 
@@ -58,18 +58,18 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
               />
               {/* Wax seal at the tip */}
               <div
-                className={`foil-bg absolute left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full font-script text-lg text-[#4f3a12] shadow-[0_4px_10px_-3px_rgba(110,80,20,0.6),inset_0_1px_0_rgba(255,248,225,0.8)] ring-1 ring-[#B8923A]/60 transition-opacity duration-300 [backface-visibility:hidden] ${
+                className={`absolute left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-ivory shadow-[0_4px_10px_-3px_rgba(110,80,20,0.6),inset_0_1px_0_rgba(255,248,225,0.8)] ring-1 ring-[#B8923A]/60 transition-opacity duration-300 [backface-visibility:hidden] ${
                   opening ? 'opacity-0' : ''
                 }`}
                 style={{ bottom: -20 }}
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-[#8a6a2a]/50">AT</span>
+                <Monogram size={34} decorative />
               </div>
             </div>
 
             <div className="relative flex flex-col items-center px-8 pt-[124px] pb-9 text-center">
-              <Wreath size={176} />
-              <h2 className="text-foil mt-2 font-script text-[2.6rem] leading-none whitespace-nowrap">Amit &amp; Taniya</h2>
+              <Monogram size={208} />
+              <h2 className="text-foil mt-2 font-script text-[2.6rem] leading-none whitespace-nowrap first-letter:font-serif">Amit &amp; Taniya</h2>
               <p className="mt-2 font-serif text-lg text-espresso italic">Wedding Invitation</p>
               <p className="eyebrow mt-3 !text-[0.58rem]">With the blessings of our families</p>
               <div className="my-4 flex items-center gap-3" aria-hidden="true">

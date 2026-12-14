@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Monogram } from './Ornaments'
 
 export const NAV_LINKS = [
   { id: 'blessing', label: 'Blessing' },
@@ -43,8 +44,9 @@ export default function Nav({ visible }: { visible: boolean }) {
         }`}
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-10" aria-label="Invitation sections">
-          <a href="#blessing" className="font-script text-3xl whitespace-nowrap text-antique" onClick={() => setOpen(false)}>
-            Amit &amp; Taniya
+          <a href="#blessing" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+            <Monogram size={42} decorative />
+            <span className="font-script text-3xl whitespace-nowrap text-antique first-letter:font-serif">Amit &amp; Taniya</span>
           </a>
           <ul className="hidden items-center gap-6 xl:flex">
             {NAV_LINKS.map((l) => (
