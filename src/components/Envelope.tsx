@@ -9,12 +9,12 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
       className={`fixed inset-0 z-[60] overflow-y-auto bg-ivory transition-opacity duration-[900ms] ease-out ${
         opening ? 'pointer-events-none opacity-0 delay-[1500ms]' : 'opacity-100'
       }`}
-      style={{ backgroundImage: 'radial-gradient(ellipse at top, #FFFFFF 0%, #FDFBF5 45%, #F6EEDC 100%)' }}
+      style={{ backgroundImage: 'radial-gradient(ellipse at top, #FFFFFF 0%, var(--color-ivory) 45%, var(--color-champagne) 100%)' }}
     >
       <div className="flex min-h-full flex-col items-center justify-center px-5 py-10">
         <div className={`mb-8 text-center transition-all duration-700 ${opening ? '-translate-y-4 opacity-0' : ''}`}>
           <p className="eyebrow">Wedding Invitation</p>
-          <h1 className="text-foil my-2 font-script text-5xl leading-tight whitespace-nowrap first-letter:font-serif sm:text-6xl">Amit &amp; Taniya</h1>
+          <h1 className="my-2 font-names text-5xl leading-tight text-rosewood sm:text-6xl">Amit &amp; Taniya</h1>
           <p className="eyebrow !text-[0.6rem] opacity-80">With the blessings of our families</p>
         </div>
 
@@ -25,7 +25,12 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
             tabIndex={0}
             aria-label="Open the wedding card"
             onClick={() => state === 'closed' && onOpen()}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && state === 'closed' && (e.preventDefault(), onOpen())}
+            onKeyDown={(e) => {
+              if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && state === 'closed') {
+                e.preventDefault()
+                onOpen()
+              }
+            }}
             className={`frame relative cursor-pointer bg-[#FFFDF8] transition-all duration-[1100ms] ease-[cubic-bezier(.22,.61,.36,1)] ${
               opening ? 'translate-y-[-12px] scale-[1.04] delay-[700ms]' : 'hover:-translate-y-1'
             }`}
@@ -69,7 +74,7 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
 
             <div className="relative flex flex-col items-center px-8 pt-[124px] pb-9 text-center">
               <Monogram size={208} />
-              <h2 className="text-foil mt-2 font-script text-[2.6rem] leading-none whitespace-nowrap first-letter:font-serif">Amit &amp; Taniya</h2>
+              <h2 className="mt-2 font-names text-[clamp(2rem,9vw,2.6rem)] leading-tight text-rosewood">Amit &amp; Taniya</h2>
               <p className="mt-2 font-serif text-lg text-espresso italic">Wedding Invitation</p>
               <p className="eyebrow mt-3 !text-[0.58rem]">With the blessings of our families</p>
               <div className="my-4 flex items-center gap-3" aria-hidden="true">

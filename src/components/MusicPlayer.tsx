@@ -1,37 +1,31 @@
-import { useState } from 'react'
+﻿import type { RefObject } from 'react'
 
-export default function MusicPlayer() {
-  const [open, setOpen] = useState(false)
+export default function MusicPlayer({
+  audioRef,
+  playing,
+}: {
+  audioRef: RefObject<HTMLAudioElement | null>
+  playing: boolean
+}) {
+  const label = playing ? 'Pause Aaj Sajeya' : 'Play Aaj Sajeya'
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3 sm:right-6 sm:bottom-6">
-      {open && (
-        <section id="wedding-music" aria-label="Wedding music" className="frame w-[360px] max-w-full bg-ivory p-3 shadow-lg">
-          <iframe
-            title="Aaj Sajeya by Goldie Sohel"
-            src="https://www.youtube-nocookie.com/embed/Het4pXDENBI?autoplay=1&playsinline=1"
-            className="h-[200px] w-full border-0 bg-black"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-          <a
-            href="https://www.youtube.com/watch?v=Het4pXDENBI"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block font-serif text-sm text-antique underline"
-          >
-            Watch on YouTube
-          </a>
-        </section>
-      )}
+    <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 sm:right-6">
       <button
         type="button"
-        aria-expanded={open}
-        aria-controls={open ? 'wedding-music' : undefined}
-        onClick={() => setOpen(!open)}
-        className="btn-gold h-12 px-5 !text-[0.62rem] sm:px-6"
+        aria-label={label}
+        title={label}
+        onClick={() => {
+          const audio = audioRef.current
+          if (!audio) return
+          if (audio.paused) void audio.play().catch(() => {})
+          else audio.pause()
+        }}
+        className="grid size-11 cursor-pointer place-items-center rounded-full border border-gold-line bg-ivory text-antique shadow-md"
       >
-        {open ? 'Close Music' : 'Play Aaj Sajeya'}
+        <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
+          {playing ? <path d="M7 5h3v14H7zm7 0h3v14h-3z" /> : <path d="M8 5v14l11-7z" />}
+        </svg>
       </button>
     </div>
   )

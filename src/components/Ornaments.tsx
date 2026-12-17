@@ -1,7 +1,7 @@
 import { type CSSProperties } from 'react'
-import calligraphicMonogram from '../assets/calligraphic-monogram.png'
-import peacockLotusCrest from '../assets/peacock-lotus-crest.png'
-import weddingMonogram from '../assets/wedding-monogram.png'
+import calligraphicMonogram from '../assets/calligraphic-monogram.webp'
+import peacockLotusCrest from '../assets/peacock-lotus-crest.webp'
+import weddingMonogram from '../assets/wedding-monogram.webp'
 
 export function Divider({ className = '' }: { className?: string }) {
   return (
@@ -15,8 +15,8 @@ export function Divider({ className = '' }: { className?: string }) {
   )
 }
 
-export function SectionHeader({ eyebrow, title, eyebrowFirst = true }: { eyebrow: string; title: string; eyebrowFirst?: boolean }) {
-  const eb = <p className="eyebrow">{eyebrow}</p>
+export function SectionHeader({ eyebrow, title, eyebrowFirst = true }: { eyebrow?: string; title: string; eyebrowFirst?: boolean }) {
+  const eb = eyebrow && <p className="eyebrow">{eyebrow}</p>
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {eyebrowFirst && eb}

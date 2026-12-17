@@ -18,9 +18,12 @@ import {
   TrainIcon,
   Monogram,
 } from './components/Ornaments'
-import ganesha from './assets/ganesha.jpg'
-import groom from './assets/groom.jpg'
-import bride from './assets/bride.jpg'
+import ganesha from './assets/ganesha.webp'
+import groom from './assets/groom-storybook.webp'
+import bride from './assets/bride-storybook.webp'
+import dandiyaPhoto from './assets/gallery-dandiya.webp'
+import couplePhoto from './assets/gallery-portrait.webp'
+import weddingSong from './assets/aaj-sajeya.mp3'
 
 const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=The%20Citi%20Residenci%20Hotel%2C%20Banskopa'
 
@@ -95,7 +98,7 @@ function Wedding() {
         </Reveal>
         <Reveal delay={100}>
           <p className="mt-8 font-serif text-lg text-espresso/80 italic sm:text-xl">requests the honour of your presence at the wedding celebration of</p>
-          <h3 className="text-foil mt-4 font-script text-[clamp(1.4rem,6.2vw,4.2rem)] leading-tight first-letter:font-serif">
+          <h3 className="mt-4 font-names text-[clamp(1.65rem,6.2vw,4.2rem)] leading-tight text-rosewood">
             Amit Santhalia &amp; Taniya Agarwalla
           </h3>
           <div className="mt-4 flex justify-center">
@@ -167,6 +170,19 @@ function Wedding() {
           >
             ✦ Save the Date ✦
           </p>
+          {revealed && (
+            <a
+              href={`${import.meta.env.BASE_URL}amit-taniya-wedding.ics`}
+              download
+              className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-gold-line bg-ivory px-3 font-label text-[0.62rem] text-rosewood"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />
+              </svg>
+              Add to calendar
+            </a>
+          )}
         </Reveal>
 
         <div
@@ -272,7 +288,7 @@ function PersonCard({
       <p className="eyebrow mt-8" style={step(0.9)}>
         {role}
       </p>
-      <h3 className="text-foil mt-1 font-script text-5xl leading-tight first-letter:font-serif" style={step(1.05, 'date-in', 1.1)}>
+      <h3 className="mt-2 font-names text-[clamp(2.15rem,7vw,3.5rem)] leading-tight text-rosewood" style={step(1.05, 'date-in', 1.1)}>
         {name}
       </h3>
       <div style={step(1.35)}>
@@ -304,10 +320,10 @@ function BrideGroom() {
               role="The Groom"
               name="Amit Santhalia"
               img={groom}
-              alt="Cartoon portrait of the groom in an ivory and gold sherwani"
+              alt="Storybook portrait of Amit in an ivory and gold sherwani"
               lines={[
                 { label: 'Son of', value: 'Shri Nirmal Kumar Santhalia & Smt. Uma Santhalia' },
-                { label: 'Grandson of (Dada Ji & Dadi Ji)', value: 'Late Shri Kesho Ram Santhalia & Late Smt. Rambheji Santhalia' },
+                { label: 'Paternal Grandparents', value: 'Late Kesho Ram Santhalia & Late Rambheji Santhalia' },
               ]}
             />
           </div>
@@ -318,10 +334,10 @@ function BrideGroom() {
               role="The Bride"
               name="Taniya Agarwalla"
               img={bride}
-              alt="Cartoon portrait of the bride in a blush and gold lehenga"
+              alt="Storybook portrait of Taniya in a blush and gold lehenga"
               lines={[
-                { label: 'Daughter of', value: 'Smt. Anita Agarwalla & Late Shri Sushil Kumar Agarwalla' },
-                { label: 'Paternal Grandparents', value: 'Late Shri Basudev Lal Agarwalla & Late Smt. Savitri Devi Agarwalla' },
+                { label: 'Daughter of', value: 'Smt. Anita Agarwalla & Late Sushil Kumar Agarwalla' },
+                { label: 'Paternal Grandparents', value: 'Late Basudev Lal Agarwalla & Late Savitri Devi Agarwalla' },
               ]}
             />
           </div>
@@ -329,6 +345,42 @@ function BrideGroom() {
         <Reveal>
           <p className="mt-12 text-center font-serif text-lg text-espresso/80 italic">With all the love and blessings of both families.</p>
         </Reveal>
+      </div>
+    </Section>
+  )
+}
+
+function PhotoGallery() {
+  return (
+    <Section id="gallery" tone="champagne">
+      <div className="mx-auto max-w-3xl">
+        <Reveal>
+          <SectionHeader title="Our Story in Photographs" />
+        </Reveal>
+        <div className="mx-auto mt-9 grid max-w-sm gap-6 sm:max-w-none sm:grid-cols-[0.85fr_1.15fr] sm:gap-8">
+          <Reveal>
+            <figure className="frame p-2.5">
+              <img
+                src={dandiyaPhoto}
+                alt="Taniya and Amit standing back to back in their dandiya outfits"
+                loading="lazy"
+                className="aspect-[3/4] w-full border border-gold-line/60 object-cover object-top"
+              />
+              <figcaption className="pt-3 pb-2 text-center font-serif text-xl text-rosewood italic">Dandiya night</figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={100} className="sm:mt-8">
+            <figure className="frame p-2.5">
+              <img
+                src={couplePhoto}
+                alt="Taniya in yellow and Amit in maroon smiling together"
+                loading="lazy"
+                className="aspect-[4/5] w-full border border-gold-line/60 object-cover object-top"
+              />
+              <figcaption className="pt-3 pb-2 text-center font-serif text-xl text-rosewood italic">Our little moments</figcaption>
+            </figure>
+          </Reveal>
+        </div>
       </div>
     </Section>
   )
@@ -485,7 +537,8 @@ function Venue() {
             Get Direction for Venue
           </a>
           <p className="mx-auto mt-10 max-w-lg font-serif text-xl leading-relaxed text-espresso/85 italic">
-            “Your presence is the greatest gift we could ask for. We warmly request you to join us and bless Amit &amp; Taniya as they begin their beautiful journey together.”
+            “Your presence is the greatest gift we could ask for. We warmly request you to join us and bless{' '}
+            <span className="font-names text-[1.25em] text-rosewood not-italic">Amit &amp; Taniya</span> as they begin their beautiful journey together.”
           </p>
         </Reveal>
       </div>
@@ -496,6 +549,7 @@ function Venue() {
 /* ---------------- Message ---------------- */
 function Message() {
   const hl = 'font-medium text-antique italic'
+  const nameStyle = 'font-names text-[1.25em] text-rosewood'
   return (
     <Section id="message" tone="ivory">
       <div className="mx-auto max-w-2xl">
@@ -508,7 +562,7 @@ function Message() {
             <p className="font-script text-4xl text-antique sm:text-5xl">Dear Loved Ones,</p>
             <p className="mt-6 font-serif text-lg leading-relaxed text-espresso sm:text-xl">
               With the blessings of our elders, we, the <span className={hl}>Santhalia family</span>, joyfully invite you to the wedding of our son{' '}
-              <span className={hl}>Amit</span> with <span className={hl}>Taniya</span>. As two families come together and two hearts promise a lifetime of
+              <span className={nameStyle}>Amit</span> with <span className={nameStyle}>Taniya</span>. As two families come together and two hearts promise a lifetime of
               companionship, your gracious presence will make these celebrations truly special.
             </p>
             <p className="mt-5 font-serif text-lg leading-relaxed text-espresso sm:text-xl">
@@ -535,13 +589,15 @@ function Footer() {
       <p className="mt-4 font-script text-4xl text-antique">With love, The Santhalia Family</p>
       <p className="mt-3 font-serif text-lg text-espresso/75 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
       <Divider className="my-7" />
-      <p className="text-foil font-script text-5xl sm:text-6xl">#AmitWedsTaniya</p>
+      <p className="font-names text-5xl text-rosewood sm:text-6xl">#AmitWedsTaniya</p>
     </footer>
   )
 }
 
 function Invitation() {
   const [cover, setCover] = useState<CoverState>('closed')
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     document.title = 'Amit & Taniya · Wedding Invitation'
@@ -552,6 +608,7 @@ function Invitation() {
   }, [cover])
 
   const open = () => {
+    void audioRef.current?.play().catch(() => {})
     window.scrollTo(0, 0)
     setCover('opening')
     window.setTimeout(() => setCover('open'), 2400)
@@ -559,19 +616,29 @@ function Invitation() {
 
   return (
     <>
+      <audio
+        ref={audioRef}
+        src={weddingSong}
+        preload="metadata"
+        loop
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setPlaying(false)}
+      />
       {cover !== 'open' && <Envelope state={cover} onOpen={open} />}
       <Nav visible={cover === 'open'} />
       <main className="pt-16">
         <Blessing />
         <Wedding />
         <BrideGroom />
+        <PhotoGallery />
         <Celebrations />
         <Meals />
         <Venue />
         <Message />
       </main>
       <Footer />
-      {cover === 'open' && <MusicPlayer />}
+      {cover === 'open' && <MusicPlayer audioRef={audioRef} playing={playing} />}
     </>
   )
 }
@@ -581,7 +648,7 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-ivory px-5 py-14 text-center">
-      <h1 className="font-serif text-4xl text-espresso">Amit &amp; Taniya</h1>
+      <h1 className="font-names text-4xl text-rosewood">Amit &amp; Taniya</h1>
       <p className="eyebrow mt-3">Wedding logo options</p>
       <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {([
