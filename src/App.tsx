@@ -311,7 +311,7 @@ function BrideGroom() {
     <Section id="bride-and-groom" tone="ivory">
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <SectionHeader eyebrow="With love and pride" title="Bride & Groom" />
+          <SectionHeader eyebrow="With love and pride" title="Groom & Bride" />
         </Reveal>
         <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-10">
           <div className="h-full">

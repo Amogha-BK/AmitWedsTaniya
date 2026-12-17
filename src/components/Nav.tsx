@@ -4,7 +4,7 @@ import { Monogram } from './Ornaments'
 export const NAV_LINKS = [
   { id: 'blessing', label: 'Blessing' },
   { id: 'wedding', label: 'Wedding' },
-  { id: 'bride-and-groom', label: 'Bride & Groom' },
+  { id: 'bride-and-groom', label: 'Groom & Bride' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'celebrations', label: 'Celebrations' },
   { id: 'meals-and-stay', label: 'Meals & Stay' },
