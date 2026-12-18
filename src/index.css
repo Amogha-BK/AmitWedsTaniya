@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&family=Tiro+Devanagari+Sanskrit&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Sanskrit&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -11,7 +11,7 @@
   --color-rosewood: #74394a;
   --color-lavender: #6b5b95;
   --font-script: 'Great Vibes', cursive;
-  --font-names: 'Pinyon Script', 'Georgia', serif;
+  --font-names: 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-label: 'Cinzel', 'Cormorant Garamond', serif;
   --font-deva: 'Tiro Devanagari Sanskrit', serif;

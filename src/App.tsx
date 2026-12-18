@@ -98,7 +98,7 @@ function Wedding() {
         </Reveal>
         <Reveal delay={100}>
           <p className="mt-8 font-serif text-lg text-espresso/80 italic sm:text-xl">requests the honour of your presence at the wedding celebration of</p>
-          <h3 className="mt-4 font-names text-[clamp(1.65rem,6.2vw,4.2rem)] leading-tight text-rosewood">
+          <h3 className="mt-4 font-names text-[min(5.2vw,3.25rem)] leading-tight font-semibold whitespace-nowrap text-rosewood">
             Amit Santhalia &amp; Taniya Agarwalla
           </h3>
           <div className="mt-4 flex justify-center">
@@ -589,7 +589,7 @@ function Footer() {
       <p className="mt-4 font-script text-4xl text-antique">With love, The Santhalia Family</p>
       <p className="mt-3 font-serif text-lg text-espresso/75 italic">We cannot wait to celebrate with you - please keep these dates free for us.</p>
       <Divider className="my-7" />
-      <p className="font-names text-5xl text-rosewood sm:text-6xl">#AmitWedsTaniya</p>
+      <p className="font-names text-[min(9vw,3.75rem)] text-rosewood">#AmitWedsTaniya</p>
     </footer>
   )
 }

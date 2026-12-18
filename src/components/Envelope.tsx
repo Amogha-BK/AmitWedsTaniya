@@ -14,7 +14,7 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
       <div className="flex min-h-full flex-col items-center justify-center px-5 py-10">
         <div className={`mb-8 text-center transition-all duration-700 ${opening ? '-translate-y-4 opacity-0' : ''}`}>
           <p className="eyebrow">Wedding Invitation</p>
-          <h1 className="my-2 font-names text-5xl leading-tight text-rosewood sm:text-6xl">Amit &amp; Taniya</h1>
+          <h1 className="my-2 font-names text-[min(11vw,3.75rem)] leading-tight whitespace-nowrap text-rosewood">Amit &amp; Taniya</h1>
           <p className="eyebrow !text-[0.6rem] opacity-80">With the blessings of our families</p>
         </div>
 
@@ -74,7 +74,7 @@ export default function Envelope({ state, onOpen }: { state: CoverState; onOpen:
 
             <div className="relative flex flex-col items-center px-8 pt-[124px] pb-9 text-center">
               <Monogram size={208} />
-              <h2 className="mt-2 font-names text-[clamp(2rem,9vw,2.6rem)] leading-tight text-rosewood">Amit &amp; Taniya</h2>
+              <h2 className="mt-2 font-names text-[min(8vw,2.6rem)] leading-tight whitespace-nowrap text-rosewood">Amit &amp; Taniya</h2>
               <p className="mt-2 font-serif text-lg text-espresso italic">Wedding Invitation</p>
               <p className="eyebrow mt-3 !text-[0.58rem]">With the blessings of our families</p>
               <div className="my-4 flex items-center gap-3" aria-hidden="true">
