@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { id: 'meals-and-stay', label: 'Meals & Stay' },
   { id: 'venue', label: 'Venue' },
   { id: 'message', label: 'Message' },
+  { id: 'rsvp', label: 'RSVP & Wishes' },
 ]
 
 export default function Nav({ visible }: { visible: boolean }) {

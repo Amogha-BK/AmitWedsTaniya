@@ -6,6 +6,7 @@ import ScratchCard from './components/ScratchCard'
 import Countdown from './components/Countdown'
 import Reveal from './components/Reveal'
 import Celebration from './components/Celebration'
+import WhatsAppRsvp from './components/WhatsAppRsvp'
 import {
   ClocheIcon,
   Corners,
@@ -320,7 +321,7 @@ function BrideGroom() {
               role="The Groom"
               name="Amit Santhalia"
               img={groom}
-              alt="Storybook portrait of Amit in an ivory and gold sherwani"
+              alt="Storybook portrait of Amit in a green Nehru waistcoat over an ivory kurta"
               lines={[
                 { label: 'Son of', value: 'Shri Nirmal Kumar Santhalia & Smt. Uma Santhalia' },
                 { label: 'Paternal Grandparents', value: 'Late Kesho Ram Santhalia & Late Rambheji Santhalia' },
@@ -393,17 +394,18 @@ const DAYS: { date: string; day: string; events: EventItem[] }[] = [
     date: '28 January 2027',
     day: 'Thursday',
     events: [
-      { title: 'Bhaat Function – The Maternal Blessing', desc: 'A heartfelt blessing from the maternal side, full of love and tradition.' },
-      { time: '6:30 PM', title: 'Sangeet – The Sangeet Saga', desc: 'Music, dance, laughter and memorable performances by family.' },
+      { title: 'Shagun-e-Mayra – Bhaat Function', desc: 'A heartfelt blessing from the maternal side, full of love and tradition.' },
+      { time: '6:30 PM', title: 'Shaam-e-shandar – Sangeet', desc: 'Music, dance, laughter and memorable performances by family.' },
     ],
   },
   {
     date: '29 January 2027',
     day: 'Friday',
     events: [
-      { time: '10:00 AM', title: 'Haldi & Poolside Carnival – Splash of Sunshine', theme: '(Theme: Lavender)', desc: 'Yellow, sunshine, laughter and joyful moments.' },
+      { time: '10:00 AM', title: 'Range-e-Utsav – Haldi & Poolside Carnival', theme: '(Theme: Lavender)', desc: 'Family and friends gather for Haldi and a poolside carnival.' },
       { time: '5:30 PM', title: 'Korath', desc: 'A cherished ritual in the evening, shared with family and loved ones.' },
-      { time: '7:00 PM', title: 'Baraat & Jaimala', desc: 'Dance, dhol, lights and the grand arrival of the groom.' },
+      { time: '7:00 PM', title: 'Shagna Di Shaam / Subh Jaimala – Baraat & Jaimala', desc: 'The groom arrives to the sound of dhol before the couple exchange garlands.' },
+      { time: '9:00 PM', title: 'Seven Steps to Forever – Wedding Ceremony', desc: 'Amit and Taniya take their vows and walk around the sacred fire.' },
     ],
   },
 ]
@@ -605,6 +607,9 @@ function Invitation() {
 
   useEffect(() => {
     document.documentElement.style.overflow = cover === 'open' ? '' : 'hidden'
+    if (cover === 'open' && window.location.hash === '#rsvp') {
+      document.getElementById('rsvp')?.scrollIntoView()
+    }
   }, [cover])
 
   const open = () => {
@@ -636,6 +641,17 @@ function Invitation() {
         <Meals />
         <Venue />
         <Message />
+        <Section id="rsvp" tone="champagne">
+          <div className="mx-auto max-w-xl">
+            <Reveal>
+              <SectionHeader title="RSVP & Wishes" />
+              <div className="frame relative mt-8 px-6 py-8 sm:px-10">
+                <Corners />
+                <WhatsAppRsvp functions={DAYS.flatMap(({ events }) => events.map(({ title }) => title.split(' – ')[0]))} />
+              </div>
+            </Reveal>
+          </div>
+        </Section>
       </main>
       <Footer />
       {cover === 'open' && <MusicPlayer audioRef={audioRef} playing={playing} />}
